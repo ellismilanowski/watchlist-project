@@ -1,19 +1,17 @@
 package edu.purdue.watchlist;
 
-import java.util.List;
+import io.javalin.Javalin;
+import io.javalin.http.staticfiles.Location;
 
 public class Main {
     public static void main(String[] args) {
         WatchlistManager manager = new WatchlistManager();
 
-        manager.addMovie(new Movie("Inception", "Sci-Fi", 148, "Alice"));
-        manager.addMovie(new Movie("Toy Story", "Animation", 81, "Bob"));
-        manager.addMovie(new Movie("Interstellar", "Sci-Fi", 169, "Charlie"));
+        // Start Javalin web server on port 7070, serving files from src/main/resources/public
+        Javalin app = Javalin.create(config -> {
+            config.staticFiles.add("/public", Location.CLASSPATH);
+        }).start(7070);
 
-        System.out.println("--- All Sci-Fi Movies ---");
-        List<Movie> sciFiMovies = manager.filterByGenre("Sci-Fi");
-        for (Movie m : sciFiMovies) {
-            System.out.println(m);
-        }
+        System.out.println("Movie Night server running at http://localhost:7070");
     }
 }
