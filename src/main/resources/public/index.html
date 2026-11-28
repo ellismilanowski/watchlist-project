@@ -373,15 +373,15 @@
     <header class="marquee">
         <h1>Movie Night!</h1>
     </header>
-    <button class="marquee-nav-btn" onclick="switchScreen('screen-watchlist')">View All Recommended Movies</button>
+    <button class="marquee-nav-btn" onclick="navigateToScreen('screen-watchlist')">View All Recommended Movies</button>
 </div>
 
 <main class="stage">
     <!-- HOME SCREEN: POPCORN MENU -->
     <section id="screen-home" class="screen active">
         <div id="kernel-menu" class="kernel-menu">
-            <!-- Kernel 1 -->
-            <div class="kernel-btn" role="button" tabindex="0" onclick="switchScreen('screen-recommend')">
+            <!-- Kernel 1: Links to recommend.html form page -->
+            <div class="kernel-btn" role="button" tabindex="0" onclick="navigateToRecommend()">
                 <svg class="curved-label" viewBox="0 0 255 65">
                     <path id="curve1" d="M 10,55 Q 127,5 245,55" fill="transparent"/>
                     <text text-anchor="middle"><textPath href="#curve1" startOffset="50%">Movie Recommendations</textPath></text>
@@ -390,7 +390,7 @@
             </div>
 
             <!-- Kernel 2 -->
-            <div class="kernel-btn" role="button" tabindex="0" onclick="switchScreen('screen-choose')">
+            <div class="kernel-btn" role="button" tabindex="0" onclick="navigateToScreen('screen-choose')">
                 <svg class="curved-label" viewBox="0 0 255 65">
                     <path id="curve2" d="M 15,55 Q 127,5 240,55" fill="transparent"/>
                     <text text-anchor="middle"><textPath href="#curve2" startOffset="50%">Choose a Movie</textPath></text>
@@ -399,7 +399,7 @@
             </div>
 
             <!-- Kernel 3 -->
-            <div class="kernel-btn" role="button" tabindex="0" onclick="switchScreen('screen-generate')">
+            <div class="kernel-btn" role="button" tabindex="0" onclick="navigateToScreen('screen-generate')">
                 <svg class="curved-label" viewBox="0 0 255 65">
                     <path id="curve3" d="M 15,55 Q 127,5 240,55" fill="transparent"/>
                     <text text-anchor="middle"><textPath href="#curve3" startOffset="50%">Generate a Movie</textPath></text>
@@ -425,19 +425,12 @@
 
     <!-- SCREEN 0: ALL RECOMMENDED MOVIES -->
     <section id="screen-watchlist" class="screen">
-        <div class="feature-card">
+        <div class="feature-card" style="max-width: 700px; max-height: 80vh; overflow-y: auto;">
             <h2>Full Watchlist</h2>
-            <p>All movies recommended so far will appear right here without filters!</p>
-            <button class="back-btn" onclick="switchScreen('screen-home')">Back to Marquee</button>
-        </div>
-    </section>
-
-    <!-- SCREEN 1: MOVIE RECOMMENDATIONS -->
-    <section id="screen-recommend" class="screen">
-        <div class="feature-card">
-            <h2>Movie Recommendations</h2>
-            <p>Ready for friends to add titles, genres, and runtimes!</p>
-            <button class="back-btn" onclick="switchScreen('screen-home')">Back to Marquee</button>
+            <div id="movie-list-container" style="margin: 20px 0; text-align: left; display: flex; flex-direction: column; gap: 12px;">
+                <p style="text-align: center; color: var(--gold);">Loading recommendations...</p>
+            </div>
+            <button class="back-btn" onclick="navigateHome('screen-home')">Back to Marquee</button>
         </div>
     </section>
 
@@ -445,8 +438,8 @@
     <section id="screen-choose" class="screen">
         <div class="feature-card">
             <h2>Choose a Movie</h2>
-            <p>Ready for genre & runtime filters to browse matching movies!</p>
-            <button class="back-btn" onclick="switchScreen('screen-home')">Back to Marquee</button>
+            <p>Ready for genre &amp; runtime filters to browse matching movies!</p>
+            <button class="back-btn" onclick="navigateHome('screen-home')">Back to Marquee</button>
         </div>
     </section>
 
@@ -455,7 +448,7 @@
         <div class="feature-card">
             <h2>Generate a Movie</h2>
             <p>Ready for preference filters + random winner reveal!</p>
-            <button class="back-btn" onclick="switchScreen('screen-home')">Back to Marquee</button>
+            <button class="back-btn" onclick="navigateHome('screen-home')">Back to Marquee</button>
         </div>
     </section>
 </main>
@@ -509,15 +502,29 @@
         }
     }
 
-    function switchScreen(targetId) {
+    function navigateToRecommend() {
         if (isTransitioning) return;
         isTransitioning = true;
 
-        // 1. Trigger the closing swing animation
         document.body.classList.remove('curtains-open');
         document.body.classList.add('curtains-closing');
 
-        // 2. Wait 1.3s for the curtains to finish closing, swap screen, then swish back open
+        setTimeout(() => {
+            window.location.href = 'recommend.html';
+        }, 1200);
+    }
+
+    function navigateToScreen(targetId) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        if (targetId === 'screen-watchlist') {
+            loadWatchlist();
+        }
+
+        document.body.classList.remove('curtains-open');
+        document.body.classList.add('curtains-closing');
+
         setTimeout(() => {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(targetId).classList.add('active');
@@ -525,7 +532,55 @@
             document.body.classList.remove('curtains-closing');
             document.body.classList.add('curtains-open');
             isTransitioning = false;
-        }, 1300);
+        }, 1200);
+    }
+
+    function navigateHome(targetId) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        document.body.classList.remove('curtains-open');
+        document.body.classList.add('curtains-closing');
+
+        setTimeout(() => {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(targetId).classList.add('active');
+
+            document.body.classList.remove('curtains-closing');
+            document.body.classList.add('curtains-open');
+            isTransitioning = false;
+        }, 1200);
+    }
+
+    async function loadWatchlist() {
+        const container = document.getElementById('movie-list-container');
+        container.innerHTML = '<p style="text-align: center; color: var(--gold);">Loading recommendations...</p>';
+
+        try {
+            const response = await fetch('/api/movies');
+            const movies = await response.json();
+
+            if (movies.length === 0) {
+                container.innerHTML = '<p style="text-align: center; font-style: italic;">No movies recommended yet! Use "Movie Recommendations" to add some.</p>';
+                return;
+            }
+
+            let html = '';
+            movies.forEach(m => {
+                html += `
+                        <div style="background: #2b050a; border: 2px solid var(--gold); border-radius: 10px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong style="color: var(--gold-bright); font-family: 'Cinzel Decorative', serif; font-size: 1.1rem;">${m.title}</strong>
+                                <div style="font-size: 0.85rem; opacity: 0.85; margin-top: 4px;">Genre: ${m.genre} | Runtime: ${m.runtimeMinutes} mins</div>
+                            </div>
+                            <span style="font-size: 0.8rem; background: var(--wine-red); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 6px;">By: ${m.suggestedBy}</span>
+                        </div>
+                    `;
+            });
+            container.innerHTML = html;
+        } catch (err) {
+            container.innerHTML = '<p style="text-align: center; color: #ff8080;">Failed to load movies from server.</p>';
+        }
     }
 </script>
 </body>
