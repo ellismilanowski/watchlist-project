@@ -1,66 +1,70 @@
 package edu.purdue.watchlist;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-import java.util.stream.Collectors;
 
-/**
- * Manages the collection of movie suggestions, handling addition,
- * filtering by genre/runtime, and random selection.
- */
 public class WatchlistManager {
     private final List<Movie> movies;
-    private final Random random;
+    private final String FILE_PATH = "watchlist.json";
+    private final Gson gson = new Gson();
 
     public WatchlistManager() {
-        this.movies = new ArrayList<>();
-        this.random = new Random();
+        this.movies = loadFromFile();
     }
 
-    /**
-     * Adds a new movie suggestion to the watchlist.
-     */
     public void addMovie(Movie movie) {
         movies.add(movie);
+        saveToFile();
     }
 
-    /**
-     * Returns all currently stored movies.
-     */
     public List<Movie> getAllMovies() {
         return movies;
     }
 
-    /**
-     * Filters movies matching a specific genre (case-insensitive).
-     */
-    public List<Movie> filterByGenre(String genre) {
-        if (genre == null || genre.trim().isEmpty() || genre.equalsIgnoreCase("All")) {
-            return movies;
+    public void toggleMovieWatched(String title) {
+        for (Movie m : movies) {
+            if (m.getTitle().equalsIgnoreCase(title)) {
+                m.toggleWatched();
+                saveToFile();
+                break;
+            }
         }
-        return movies.stream()
-                .filter(m -> m.getGenre().equalsIgnoreCase(genre.trim()))
-                .collect(Collectors.toList());
     }
 
-    /**
-     * Filters movies that fit within the user's available time limit.
-     */
-    public List<Movie> filterByRuntime(int maxMinutes) {
-        return movies.stream()
-                .filter(m -> m.getRuntimeMinutes() <= maxMinutes)
-                .collect(Collectors.toList());
+    private void saveToFile() {
+        try (FileWriter writer = new FileWriter(FILE_PATH)) {
+            gson.toJson(movies, writer);
+        } catch (IOException e) {
+            System.err.println("Error saving watchlist: " + e.getMessage());
+        }
     }
 
-    /**
-     * Randomly selects a movie from a given list of movies.
-     */
-    public Movie getRandomMovie(List<Movie> movieList) {
-        if (movieList == null || movieList.isEmpty()) {
-            return null;
+    private List<Movie> loadFromFile() {
+        File file = new File(FILE_PATH);
+        if (!file.exists()) {
+            return new ArrayList<>();
         }
-        int index = random.nextInt(movieList.size());
-        return movieList.get(index);
+
+        try (FileReader reader = new FileReader(file)) {
+            Type listType = new TypeToken<ArrayList<Movie>>(){}.getType();
+            List<Movie> loadedMovies = gson.fromJson(reader, listType);
+            return loadedMovies != null ? loadedMovies : new ArrayList<>();
+        } catch (IOException e) {
+            System.err.println("Error loading watchlist from file: " + e.getMessage());
+            return new ArrayList<>();
+        }
+    }
+
+    public void clearWatchlist() {
+        movies.clear();
+        saveToFile();
     }
 }

@@ -9,18 +9,17 @@ public class Main {
         WatchlistManager manager = new WatchlistManager();
         Gson gson = new Gson();
 
-        // Start Javalin web server on port 7070, serving static files from src/main/resources/public
         Javalin app = Javalin.create(config -> {
             config.staticFiles.add("/public", Location.CLASSPATH);
         }).start(7070);
 
-        // GET endpoint to retrieve all movies as JSON
+        // GET all movies
         app.get("/api/movies", ctx -> {
             ctx.contentType("application/json");
             ctx.result(gson.toJson(manager.getAllMovies()));
         });
 
-        // GET endpoint to filter movies by genre and max runtime
+        // GET filtered movies
         app.get("/api/movies/filter", ctx -> {
             String genre = ctx.queryParam("genre");
             String maxRuntimeStr = ctx.queryParam("maxRuntime");
@@ -35,7 +34,7 @@ public class Main {
             ctx.result(gson.toJson(filtered));
         });
 
-        // GET endpoint to pick a random movie (with optional genre filter)
+        // GET random movie
         app.get("/api/movies/random", ctx -> {
             String genre = ctx.queryParam("genre");
 
@@ -55,7 +54,7 @@ public class Main {
             ctx.result(gson.toJson(selected));
         });
 
-        // POST endpoint to add a movie from recommendation forms
+        // POST add movie
         app.post("/api/movies", ctx -> {
             String title = ctx.formParam("title");
             String genre = ctx.formParam("genre");
@@ -64,6 +63,23 @@ public class Main {
 
             manager.addMovie(new Movie(title, genre, runtime, suggestedBy));
             ctx.status(201);
+        });
+
+        // POST toggle watched status
+        app.post("/api/movies/toggle", ctx -> {
+            String title = ctx.formParam("title");
+            if (title != null) {
+                manager.toggleMovieWatched(title);
+                ctx.status(200);
+            } else {
+                ctx.status(400);
+            }
+        });
+
+        // POST endpoint to clear all saved movies
+        app.post("/api/movies/clear", ctx -> {
+            manager.clearWatchlist();
+            ctx.status(200).result("Watchlist cleared successfully.");
         });
 
         System.out.println("Movie Night server running at http://localhost:7070");

@@ -430,7 +430,10 @@
             <div id="movie-list-container" style="margin: 20px 0; text-align: left; display: flex; flex-direction: column; gap: 12px;">
                 <p style="text-align: center; color: var(--gold);">Loading recommendations...</p>
             </div>
-            <button class="back-btn" onclick="navigateHome('screen-home')">Back to Marquee</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                <button class="back-btn" style="margin-top: 0; background: #8b0000; border-color: #ff4d4d;" onclick="clearWatchlistWithVerification()">🗑️ Clear Watchlist</button>
+                <button class="back-btn" style="margin-top: 0;" onclick="navigateHome('screen-home')">Back to Marquee</button>
+            </div>
         </div>
     </section>
 </main>
@@ -545,6 +548,28 @@
             isTransitioning = false;
         }, 1200);
     }
+    async function clearWatchlistWithVerification() {
+        const firstConfirm = confirm("⚠️ WARNING: Are you sure you want to clear all past movie recommendations? This cannot be undone.");
+        if (!firstConfirm) return;
+
+        const secondConfirm = confirm("🚨 FINAL WARNING: This will permanently delete your saved watchlist. Proceed?");
+        if (!secondConfirm) return;
+
+        try {
+            const response = await fetch('/api/movies/clear', {
+                method: 'POST'
+            });
+
+            if (response.ok) {
+                alert("Watchlist cleared successfully!");
+                loadWatchlist(); // Refresh the list view instantly
+            } else {
+                alert("Failed to clear watchlist.");
+            }
+        } catch (err) {
+            alert("Error connecting to server.");
+        }
+    }
 
     async function loadWatchlist() {
         const container = document.getElementById('movie-list-container');
@@ -562,19 +587,34 @@
             let html = '';
             movies.forEach(m => {
                 html += `
-                        <div style="background: #2b050a; border: 2px solid var(--gold); border-radius: 10px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <strong style="color: var(--gold-bright); font-family: 'Cinzel Decorative', serif; font-size: 1.1rem;">${m.title}</strong>
-                                <div style="font-size: 0.85rem; opacity: 0.85; margin-top: 4px;">Genre: ${m.genre} | Runtime: ${m.runtimeMinutes} mins</div>
-                            </div>
-                            <span style="font-size: 0.8rem; background: var(--wine-red); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 6px;">By: ${m.suggestedBy}</span>
+                    <div style="background: #2b050a; border: 2px solid var(--gold); border-radius: 10px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="color: var(--gold-bright); font-family: 'Cinzel Decorative', serif; font-size: 1.1rem; ${m.watched ? 'text-decoration: line-through; opacity: 0.7;' : ''}">${m.title}</strong>
+                            <div style="font-size: 0.85rem; opacity: 0.85; margin-top: 4px;">Genre: ${m.genre} | Runtime: ${m.runtimeMinutes} mins</div>
                         </div>
-                    `;
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 0.8rem; background: var(--wine-red); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 6px;">By: ${m.suggestedBy}</span>
+                            <label style="font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                <input type="checkbox" ${m.watched ? 'checked' : ''} onclick="toggleWatched('${m.title}')"> Watched
+                            </label>
+                        </div>
+                    </div>
+                `;
             });
             container.innerHTML = html;
         } catch (err) {
             container.innerHTML = '<p style="text-align: center; color: #ff8080;">Failed to load movies from server.</p>';
         }
+    }
+
+    async function toggleWatched(title) {
+        const formData = new URLSearchParams();
+        formData.append('title', title);
+        await fetch('/api/movies/toggle', {
+            method: 'POST',
+            body: formData
+        });
+        loadWatchlist();
     }
 </script>
 </body>
