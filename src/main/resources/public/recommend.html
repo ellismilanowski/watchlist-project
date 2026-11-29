@@ -9,7 +9,7 @@
         :root {
             --wine-red: #3b050b;
             --dark-velvet: #1f0105;
-            --gold: #68561c;
+            --gold: #d4af37;
             --gold-bright: #ffe680;
             --cream: #fff8e7;
         }
@@ -28,7 +28,6 @@
             position: relative;
         }
 
-        /* --- VALANCE & CURTAINS --- */
         .valance {
             position: fixed;
             top: 0;
@@ -94,7 +93,6 @@
             100% { transform: translateX(0) skewX(0deg); }
         }
 
-        /* --- HEADER & FORM CONTAINER --- */
         .stage {
             flex: 1;
             width: 100%;
@@ -152,15 +150,8 @@
             font-size: 1rem;
             outline: none;
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.7);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .input-group input:focus, .input-group select:focus {
-            border-color: var(--gold-bright);
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.7), 0 0 10px rgba(212, 175, 55, 0.5);
-        }
-
-        /* --- FILM SLATE SUBMIT BUTTON --- */
         .slate-submit-btn {
             background: #111;
             border: 3px solid var(--gold);
@@ -173,12 +164,9 @@
             flex-direction: column;
             align-items: center;
             box-shadow: 0 8px 20px rgba(0,0,0,0.8);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease;
         }
-        .slate-submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.9);
-        }
+        .slate-submit-btn:hover { transform: translateY(-2px); }
 
         .slate-top {
             width: 100%;
@@ -225,7 +213,20 @@
 
             <div class="input-group">
                 <label for="genre">Genre</label>
-                <input type="text" id="genre" name="genre" required placeholder="e.g., Sci-Fi">
+                <select id="genre" name="genre" required>
+                    <option value="" disabled selected>Select a genre...</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Action">Action</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Animation">Animation</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Other">Other</option>
+                </select>
             </div>
 
             <div class="input-group">
@@ -235,12 +236,12 @@
 
             <div class="input-group">
                 <label for="suggestedBy">Suggested By</label>
-                <input type="text" id="suggestedBy" name="suggestedBy" required placeholder="e.g., Ellis">
+                <input type="text" id="suggestedBy" name="suggestedBy" required placeholder="e.g., Alice">
             </div>
 
             <button type="submit" class="slate-submit-btn">
                 <div class="slate-top"></div>
-                <span class="slate-text">ACTION!</span>
+                <span class="slate-text">ACTION! (Submit)</span>
             </button>
         </form>
 
@@ -257,19 +258,14 @@
 
     async function submitMovieForm(event) {
         event.preventDefault();
-
         const formData = new URLSearchParams(new FormData(document.getElementById('movieForm')));
 
-        // Send POST request to backend
         await fetch('/api/movies', {
             method: 'POST',
             body: formData
         });
 
-        // Clear input fields
         document.getElementById('movieForm').reset();
-
-        // Swing close curtains, then head back to home
         document.body.classList.remove('curtains-open');
         document.body.classList.add('curtains-closing');
 

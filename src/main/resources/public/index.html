@@ -380,7 +380,7 @@
     <!-- HOME SCREEN: POPCORN MENU -->
     <section id="screen-home" class="screen active">
         <div id="kernel-menu" class="kernel-menu">
-            <!-- Kernel 1: Links to recommend.html form page -->
+            <!-- Kernel 1: Links to recommend.html -->
             <div class="kernel-btn" role="button" tabindex="0" onclick="navigateToRecommend()">
                 <svg class="curved-label" viewBox="0 0 255 65">
                     <path id="curve1" d="M 10,55 Q 127,5 245,55" fill="transparent"/>
@@ -389,8 +389,8 @@
                 <div class="popcorn-shape"></div>
             </div>
 
-            <!-- Kernel 2 -->
-            <div class="kernel-btn" role="button" tabindex="0" onclick="navigateToScreen('screen-choose')">
+            <!-- Kernel 2: Links to choose.html -->
+            <div class="kernel-btn" role="button" tabindex="0" onclick="navigateToChoose()">
                 <svg class="curved-label" viewBox="0 0 255 65">
                     <path id="curve2" d="M 15,55 Q 127,5 240,55" fill="transparent"/>
                     <text text-anchor="middle"><textPath href="#curve2" startOffset="50%">Choose a Movie</textPath></text>
@@ -398,8 +398,8 @@
                 <div class="popcorn-shape"></div>
             </div>
 
-            <!-- Kernel 3 -->
-            <div class="kernel-btn" role="button" tabindex="0" onclick="navigateToScreen('screen-generate')">
+            <!-- Kernel 3: Links to generate.html -->
+            <div class="kernel-btn" role="button" tabindex="0" onclick="navigateToGenerate()">
                 <svg class="curved-label" viewBox="0 0 255 65">
                     <path id="curve3" d="M 15,55 Q 127,5 240,55" fill="transparent"/>
                     <text text-anchor="middle"><textPath href="#curve3" startOffset="50%">Generate a Movie</textPath></text>
@@ -430,24 +430,6 @@
             <div id="movie-list-container" style="margin: 20px 0; text-align: left; display: flex; flex-direction: column; gap: 12px;">
                 <p style="text-align: center; color: var(--gold);">Loading recommendations...</p>
             </div>
-            <button class="back-btn" onclick="navigateHome('screen-home')">Back to Marquee</button>
-        </div>
-    </section>
-
-    <!-- SCREEN 2: CHOOSE A MOVIE -->
-    <section id="screen-choose" class="screen">
-        <div class="feature-card">
-            <h2>Choose a Movie</h2>
-            <p>Ready for genre &amp; runtime filters to browse matching movies!</p>
-            <button class="back-btn" onclick="navigateHome('screen-home')">Back to Marquee</button>
-        </div>
-    </section>
-
-    <!-- SCREEN 3: GENERATE A MOVIE -->
-    <section id="screen-generate" class="screen">
-        <div class="feature-card">
-            <h2>Generate a Movie</h2>
-            <p>Ready for preference filters + random winner reveal!</p>
             <button class="back-btn" onclick="navigateHome('screen-home')">Back to Marquee</button>
         </div>
     </section>
@@ -505,13 +487,25 @@
     function navigateToRecommend() {
         if (isTransitioning) return;
         isTransitioning = true;
-
         document.body.classList.remove('curtains-open');
         document.body.classList.add('curtains-closing');
+        setTimeout(() => { window.location.href = 'recommend.html'; }, 1200);
+    }
 
-        setTimeout(() => {
-            window.location.href = 'recommend.html';
-        }, 1200);
+    function navigateToChoose() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        document.body.classList.remove('curtains-open');
+        document.body.classList.add('curtains-closing');
+        setTimeout(() => { window.location.href = 'choose.html'; }, 1200);
+    }
+
+    function navigateToGenerate() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        document.body.classList.remove('curtains-open');
+        document.body.classList.add('curtains-closing');
+        setTimeout(() => { window.location.href = 'generate.html'; }, 1200);
     }
 
     function navigateToScreen(targetId) {
