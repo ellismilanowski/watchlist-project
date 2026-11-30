@@ -43,15 +43,16 @@ The initial version of the application will focus on organizing movie suggestion
 - The backend collects movie lists, genre preferences, and time limits. It filters out incompatible titles and randomly selects a final movie from the remaining matches.
 
 ## Setup & Installation
+- ensure that you have git installed and available before attempting to run the program
 - Clone and run the project locally:
 
-### Steps
-1. Clone the repository:
-   (git clone https://github.com/ellismilanowski/watchlist-project.git
-    cd watchlist-project)
-2. ensure you have the correct java version (java -version)
-3. compile the backend code (javac Main.java)
-4. run the application (java Main)
+### Steps (copy and paste the entirety of the text inside the () into your terminal)
+1. Clone the repository by pasting the following into your terminal:
+   (git clone https://github.com/ellismilanowski/watchlist-project.git)
+2. change your directory to the project: (cd watchlist-project)
+3. ensure you have the correct java version (java -version)
+4. compile the backend code (javac Main.java)
+5. run the application (java Main)
 
 ## Roadmap
 - [x] Define project scope and functional requirements
