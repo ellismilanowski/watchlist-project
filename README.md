@@ -61,4 +61,4 @@ The initial version of the application will focus on organizing movie suggestion
 - [X] Add future feature(s) -> ("watched" toggle, 
 
 ## Demo
-- [Link to your video walkthrough under a "Demo" heading]
+- [Link]
