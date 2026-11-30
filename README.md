@@ -28,7 +28,37 @@ The initial version of the application will focus on organizing movie suggestion
 * java
 * github
 * draw.io
+* javalin.io
+* JSON files
+* Maven
 
 ## Project Documentation
 * [System Diagram](https://github.com/ellismilanowski/watchlist-project/blob/main/System%20Diagram.drawio.png)
 * [Matrix](https://github.com/ellismilanowski/watchlist-project/blob/main/Untitled%20document-2.pdf)
+
+## The Problem
+- [Add a short 3-4 sentence paragraph describing the problem of movie night decision fatigue and what your project aims to solve]**
+
+## How It Works
+- The backend collects movie lists, genre preferences, and time limits. It filters out incompatible titles and randomly selects a final movie from the remaining matches.
+
+## Setup & Installation
+- Clone and run the project locally:
+
+### Steps
+1. Clone the repository:
+   (git clone https://github.com/ellismilanowski/watchlist-project.git
+    cd watchlist-project)
+2. ensure you have the correct java version (java -version)
+3. compile the backend code (javac Main.java)
+4. run the application (java Main)
+
+## Roadmap
+- [x] Define project scope and functional requirements
+- [x] Design initial system architecture diagram
+- [x] Implement core movie input and categorization logic
+- [x] Build preference matching and selection algorithms
+- [X] Add future feature(s) -> ("watched" toggle, 
+
+## Demo
+- [Link to your video walkthrough under a "Demo" heading]
