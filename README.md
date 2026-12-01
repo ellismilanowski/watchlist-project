@@ -43,16 +43,13 @@ The initial version of the application will focus on organizing movie suggestion
 - The backend collects movie lists, genre preferences, and time limits. It filters out incompatible titles and randomly selects a final movie from the remaining matches.
 
 ## Setup & Installation
-- ensure that you have git installed and available before attempting to run the program
-- Clone and run the project locally:
-
-### Steps (copy and paste the entirety of the text inside the () into your terminal)
-1. Clone the repository by pasting the following into your terminal:
-   (git clone https://github.com/ellismilanowski/watchlist-project.git)
-2. change your directory to the project: (cd watchlist-project)
-3. ensure you have the correct java version (java -version)
-4. compile the backend code (javac Main.java)
-5. run the application (java Main)
+1. Ensure you have **Git**, **Java (JDK 17+)**, and **IntelliJ IDEA** installed before attempting to run.
+2. Clone the repository in your terminal:
+   `git clone https://github.com/ellismilanowski/watchlist-project.git`
+3. Open **IntelliJ IDEA**, click **Open**, and select the `watchlist-project` folder.
+4. Wait a few seconds for IntelliJ to automatically download dependencies.
+5. In the left sidebar, navigate to `src/main/java/edu/purdue/watchlist/Main.java` and click the green **Run** button next to `main`.
+6. Open your browser and go to `http://localhost:7070` or click the blue link at the bottom of the terminal output.
 
 ## Roadmap
 - [x] Define project scope and functional requirements
