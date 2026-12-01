@@ -31,6 +31,7 @@ The initial version of the application will focus on organizing movie suggestion
 * javalin.io
 * JSON files
 * Maven
+* jetbrains
 
 ## Project Documentation
 * [System Diagram](https://github.com/ellismilanowski/watchlist-project/blob/main/System%20Diagram.drawio.png)
@@ -43,13 +44,14 @@ The initial version of the application will focus on organizing movie suggestion
 - The backend collects movie lists, genre preferences, and time limits. It filters out incompatible titles and randomly selects a final movie from the remaining matches.
 
 ## Setup & Installation
-1. Ensure you have **Git**, **Java (JDK 17+)**, and **IntelliJ IDEA** installed before attempting to run.
+1. Ensure you have **Git**, **Java (JDK 17+)**, **JetBrains**, and **IntelliJ IDEA** installed before attempting to run.
 2. Clone the repository in your terminal:
    `git clone https://github.com/ellismilanowski/watchlist-project.git`
 3. Open **IntelliJ IDEA**, click **Open**, and select the `watchlist-project` folder.
 4. Wait a few seconds for IntelliJ to automatically download dependencies.
 5. In the left sidebar, navigate to `src/main/java/edu/purdue/watchlist/Main.java` and click the green **Run** button next to `main`.
 6. Open your browser and go to `http://localhost:7070` or click the blue link at the bottom of the terminal output.
+7. End IntelliJ project when finished by clicking the red square **Stop** button at the top
 
 ## Roadmap
 - [x] Define project scope and functional requirements
